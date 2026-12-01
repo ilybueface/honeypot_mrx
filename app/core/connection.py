@@ -1,5 +1,8 @@
 from datetime import datetime, timezone
 import uuid
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class Attempt:
@@ -14,6 +17,7 @@ class Attempt:
 
 class Connection:
     MAX_FAILED_ATTEMPTS: int = 3
+    MAX_LOG_USERNAME_LENGTH: int = 64
 
     def __init__(
         self,
@@ -45,9 +49,13 @@ class Connection:
 
     def add_attempt(self, attempt: Attempt) -> None:
         if not self._is_active:
-            print(f"Conn {self.id}. Connection terminated")
+            logger.debug("Connection already terminated: connection_id=%s", self.id)
             return
         self.attempts.append(attempt)
+        safe_username = attempt.username[: self.MAX_LOG_USERNAME_LENGTH]
+        logger.info(
+            "Attempt added: connection_id=%s, username=%r", self.id, safe_username
+        )
         if self.get_attempt_count() >= self.max_failed_attempts:
             self.disconnect()
 
@@ -58,23 +66,9 @@ class Connection:
         if self._is_active:
             self._is_active = False
             self.end_time = datetime.now(timezone.utc)
-            print(
-                f"Conn {self.id} Connection to {self.address_of_attacker} terminated after {self.get_attempt_count()} attempts."
+            logger.warning(
+                "Connection terminated: connection_id=%s, attacker=%s, attempts=%d",
+                self.id,
+                self.address_of_attacker,
+                self.get_attempt_count(),
             )
-
-
-conn1 = Connection(
-    lure_name="ssh_lure",
-    lure_type="low_interaction",
-    address_of_attacker="192.168.1.50",
-    port_of_attacker=22,
-    max_failed_attempts=5,
-)
-
-conn2 = Connection(
-    lure_name="ftp_lure",
-    lure_type="low_interaction",
-    address_of_attacker="192.168.1.49",
-    port_of_attacker=21,
-    max_failed_attempts=5,
-)

@@ -1,6 +1,7 @@
 import pytest
 from app.core.connection import Connection, Attempt
 
+
 def test_connection_is_active_cannot_be_modified():
     conn = Connection(
         lure_name="ssh_lure",
@@ -9,8 +10,11 @@ def test_connection_is_active_cannot_be_modified():
         port_of_attacker=22,
     )
 
-    with pytest.raises(AttributeError, match="modifying the is_active attribute is not allowed"):
+    with pytest.raises(
+        AttributeError, match="modifying the is_active attribute is not allowed"
+    ):
         conn.is_active = False
+
 
 def test_limit_of_connection_attempts():
     conn2 = Connection(
@@ -21,7 +25,7 @@ def test_limit_of_connection_attempts():
         max_failed_attempts=3,
     )
 
-    attempt = Attempt('mrx', 'mrx12345', '10:36')
+    attempt = Attempt("mrx", "mrx12345", "10:36")
     conn2.add_attempt(attempt)
     conn2.add_attempt(attempt)
     conn2.add_attempt(attempt)

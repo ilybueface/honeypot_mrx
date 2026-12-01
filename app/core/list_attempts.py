@@ -8,6 +8,7 @@ class DataLord:
     def add_attempt(self, attempt: Attempt):
         self.attempts.append(attempt)
 
+
 c = DataLord()
 conn1 = Connection(
     id="First_Conn",
@@ -28,7 +29,7 @@ conn2 = Connection(
     port_of_attacker=22,
     max_failed_attempts=5,
 )
-a = Attempt('mrx', '398282', 10)
+a = Attempt("mrx", "398282", 10)
 attempts_conn1 = [
     Attempt("mrx", "398282", 10),
     Attempt("admin", "admin123", 12),
@@ -46,4 +47,3 @@ for attempt in attempts_conn1:
 for attempt in attempts_conn2:
     conn2.add_attempt(attempt)
     c.add_attempt(attempt)
-
