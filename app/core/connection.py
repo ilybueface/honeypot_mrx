@@ -4,7 +4,6 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-
 class Attempt:
     def __init__(self, username: str, password: str, time_of_attempt: datetime) -> None:
         self.username = username
@@ -12,7 +11,7 @@ class Attempt:
         self.time_of_attempt = time_of_attempt
 
     def __repr__(self) -> str:
-        return f"Attempt(user='{self.username}', pass='{self.password}', time='{self.time_of_attempt}')"
+        return f"Attempt(user={self.username!r}, pass='***', time={self.time_of_attempt!r})"
 
 
 class Connection:
