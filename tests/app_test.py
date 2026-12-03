@@ -52,7 +52,8 @@ def test_add_attempt_logs_single_info_without_password(caplog):
         conn.add_attempt(Attempt("mrx", password, "10:36"))
 
     info_records = [
-        r for r in caplog.records
+        r
+        for r in caplog.records
         if r.name == "app.core.connection" and r.levelno == logging.INFO
     ]
     assert len(info_records) == 1
@@ -72,7 +73,8 @@ def test_long_username_is_truncated_in_log_but_stored_in_full(caplog):
         conn.add_attempt(Attempt(long_username, "pwd", "10:36"))
 
     info_records = [
-        r for r in caplog.records
+        r
+        for r in caplog.records
         if r.name == "app.core.connection" and r.levelno == logging.INFO
     ]
     assert len(info_records) == 1

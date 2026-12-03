@@ -4,6 +4,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 class Attempt:
     def __init__(self, username: str, password: str, time_of_attempt: datetime) -> None:
         self.username = username
